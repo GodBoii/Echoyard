@@ -16,8 +16,13 @@ export class SseParser {
   private event = "";
   private data: string[] = [];
   private id = "";
+  private started = false;
 
   push(text: string): SseEvent[] {
+    if (!this.started && text.length > 0) {
+      this.started = true;
+      if (text.startsWith("\uFEFF")) text = text.slice(1);
+    }
     let buffer = this.rest + text;
     // A CR at the end may be half of a CRLF.
     const held = buffer.endsWith("\r") ? "\r" : "";
