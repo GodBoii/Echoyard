@@ -19,6 +19,26 @@ describe("buildProxyRequest", () => {
     );
   });
 
+  it.each([
+    ["localhost:3000/users", "http://localhost:3000/users"],
+    ["LOCALHOST?healthy", "http://LOCALHOST?healthy"],
+    ["127.0.0.1/api", "http://127.0.0.1/api"],
+    ["[::1]:8080#example", "http://[::1]:8080#example"],
+    ["localhost.example/api", "https://localhost.example/api"],
+    ["127.0.0.10:8000", "https://127.0.0.10:8000"],
+    ["https://localhost:443/api", "https://localhost:443/api"],
+  ])("defaults only literal loopback hosts to HTTP (%s)", (url, expected) => {
+    expect(buildProxyRequest(newRequest({ url })).url).toBe(expected);
+  });
+
+  it("applies the local default after resolving the request base URL", () => {
+    expect(
+      buildProxyRequest(newRequest({ url: "{{baseUrl}}/users" }), {
+        baseUrl: "localhost:3000",
+      }).url,
+    ).toBe("http://localhost:3000/users");
+  });
+
   it("doesn't add https:// in front of an unresolved variable", () => {
     expect(buildProxyRequest(newRequest({ url: "{{baseUrl}}/x" })).url).toBe(
       "{{baseUrl}}/x",

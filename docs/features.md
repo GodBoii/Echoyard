@@ -22,6 +22,8 @@ A complete tour of what Echoyard can do. For a quick overview, see the [README](
 
 Method selector with colour-coded badges, a URL bar that highlights `{{variables}}` (green when defined, red when not; hover to see the value and which scope it comes from), and Params, Auth, Headers and Body tabs. Params, headers, form fields, auth fields and the raw body highlight `{{variables}}` the same way, and typing `{{` offers the variable names.
 
+For a local server, you can type `localhost:3000/users`, `127.0.0.1`, or `[::1]` without an `http://` prefix. Other bare hosts default to HTTPS. An explicit scheme is always preserved.
+
 ### Tabs
 
 Open several requests at once. Each tab keeps its own draft, unsaved changes and last response. Opening a request that's already open switches to its tab, and an untouched new tab is reused instead of adding another. Close a tab with its × or a middle-click; if it has unsaved changes you're asked to save them first. Drag tabs to reorder them. Open tabs (drafts, not responses) are kept across reloads.

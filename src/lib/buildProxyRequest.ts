@@ -6,7 +6,7 @@ import type {
   ProxyRequest,
   RequestDraft,
 } from "./types";
-import { interpolateUrl, withDefaultScheme } from "./url";
+import { interpolateUrl, withRequestScheme } from "./url";
 import { interpolate, interpolateRows, type VariableMap } from "./variables";
 
 const proxyFile = (name: string, f: FileRef): ProxyFile => ({
@@ -173,7 +173,7 @@ export function buildProxyRequest(
       ]);
   }
 
-  url = withDefaultScheme(url);
+  url = withRequestScheme(url);
 
   return {
     method: draft.method,

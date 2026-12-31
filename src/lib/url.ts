@@ -101,6 +101,14 @@ export const withDefaultScheme = (url: string): string =>
     ? `https://${url}`
     : url;
 
+// Match the complete bare authority, not a hostname merely starting with "localhost".
+const BARE_LOOPBACK =
+  /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:[/?#]|$)/i;
+
+/** URL-bar requests can reach a local development server without typing its HTTP scheme. */
+export const withRequestScheme = (url: string): string =>
+  BARE_LOOPBACK.test(url) ? `http://${url}` : withDefaultScheme(url);
+
 /** A {{variable}} at the very start of the URL, e.g. {{baseUrl}}. */
 const LEADING_VARIABLE = /^\{\{\s*[\w.$-]+\s*\}\}/;
 
